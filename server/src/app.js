@@ -13,11 +13,15 @@ app.use(cors({
     origin: "http://localhost:5173",
     credentials: true,
 }));
-app.use(express.json({limit: "1mb"}));
+app.use(express.json({ limit: "1mb" }));
 app.use(morgan("dev"))
-app.use("/api",rateLimit({}))
+app.use("/api", rateLimit({ windowMs: 15 * 60 * 1000, max: 300 }))
 app.get('/', (req, res) => {
-    res.send("RentSpace Bd")
+    res.json({
+        succes:true,
+        message:"RentspaceBD server is running"
+
+    })
 })
 
 export default app;
